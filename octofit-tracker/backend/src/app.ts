@@ -14,14 +14,14 @@ export function createApp() {
   app.use(express.json());
 
   app.get('/', (_req, res) => {
-    const codespaceName = process.env.CODESPACE_NAME;
-    const baseUrl = codespaceName
-      ? `https://${codespaceName}-8000.app.github.dev`
-      : `http://localhost:${port}`;
+    const codespaceName = process.env.CODESPACE_NAME?.trim();
+    const apiBaseUrl = codespaceName
+      ? `https://${codespaceName}-8000.app.github.dev/api`
+      : `http://localhost:${port}/api`;
 
     res.json({
       message: 'Octofit backend is running',
-      apiBaseUrl: `${baseUrl}/api`,
+      apiBaseUrl,
     });
   });
 
